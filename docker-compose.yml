@@ -3,7 +3,7 @@ services:
     build: ./backend
     container_name: smartroad-backend
     ports:
-      - "5001:5001"
+      - "5002:5001"
     env_file:
       - ./backend/.env
     environment:
@@ -21,7 +21,7 @@ services:
     ports:
       - "5174:5174"
     environment:
-      VITE_API_URL: http://localhost:5001
+      VITE_API_URL: http://localhost:5002
     depends_on:
       - backend
     restart: unless-stopped
