@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: ./backend
+    container_name: smartroad-backend
+    ports:
+      - "5001:5001"
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: 5001
+    volumes:
+      - smartroad_uploads:/app/uploads
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: smartroad-frontend
+    ports:
+      - "5174:5174"
+    environment:
+      VITE_API_URL: http://localhost:5001
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  smartroad_uploads:
