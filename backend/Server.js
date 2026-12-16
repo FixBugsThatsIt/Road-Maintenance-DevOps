@@ -16,6 +16,28 @@ const RoadReport = require("./models/RoadReport");
 
 require("dotenv").config();
 
+
+// ==========================================
+// MONGODB CONNECTION - SHARED CONNECTION
+// ==========================================
+
+const mongoClientPromise = mongoose.connect(process.env.MONGO_URI)
+    .then(() => {
+
+        console.log("MongoDB Connected Successfully");
+
+        return mongoose.connection.getClient();
+
+    })
+    .catch((error) => {
+
+        console.error("MongoDB Connection Error:", error);
+
+        throw error;
+
+    });
+
+
 const app = express();
 
 
@@ -26,7 +48,7 @@ const app = express();
 const uploadFolder = path.join(__dirname, "uploads");
 
 if (!fs.existsSync(uploadFolder)) {
-    fs.mkdirSync(uploadFolder);
+    fs.mkdirSync(uploadFolder, { recursive: true });
 }
 
 
@@ -112,7 +134,7 @@ app.use(session({
 
     store: MongoStore.create({
 
-        mongoUrl: process.env.MONGO_URI,
+        clientPromise: mongoClientPromise,
 
         collectionName: "sessions"
 
@@ -146,25 +168,6 @@ app.use((req, res, next) => {
     next();
 
 });
-
-
-// ==========================================
-// MONGODB CONNECTION
-// ==========================================
-
-mongoose.connect(process.env.MONGO_URI)
-
-    .then(() => {
-
-        console.log("MongoDB Connected Successfully");
-
-    })
-
-    .catch((error) => {
-
-        console.log("MongoDB Connection Error:", error);
-
-    });
 
 
 // ==========================================
@@ -1452,13 +1455,27 @@ app.use((error, req, res, next) => {
 
 
 // ==========================================
-// START SERVER
+// START SERVER AFTER MONGODB CONNECTION
 // ==========================================
 
 const PORT = process.env.PORT || 5001;
 
-app.listen(PORT, () => {
+mongoClientPromise
 
-    console.log(`SmartRoad server running on port ${PORT}`);
+    .then(() => {
 
-});
+        app.listen(PORT, () => {
+
+            console.log(`SmartRoad server running on port ${PORT}`);
+
+        });
+
+    })
+
+    .catch((error) => {
+
+        console.error("Server startup failed:", error);
+
+        process.exit(1);
+
+    });
