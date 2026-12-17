@@ -66,7 +66,7 @@ function App() {
     },
     {
       number: "03",
-      title: "AI Detection",
+      title: "AI future Detection",
       description:
         "AI-assisted image analysis helps identify and classify road damage.",
     },
