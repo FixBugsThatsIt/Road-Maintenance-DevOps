@@ -1,7 +1,8 @@
 services:
   backend:
-    build: ./backend
+    image: uma9019/smartroad-backend:latest
     container_name: smartroad-backend
+    pull_policy: always
     ports:
       - "5050:5001"
     env_file:
@@ -16,8 +17,9 @@ services:
     restart: unless-stopped
 
   frontend:
-    build: ./frontend
+    image: uma9019/smartroad-frontend:latest
     container_name: smartroad-frontend
+    pull_policy: always
     ports:
       - "5174:5174"
     environment:
