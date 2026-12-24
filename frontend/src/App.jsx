@@ -54,7 +54,7 @@ function App() {
   const steps = [
     {
       number: "01",
-      title: "Report an Issue",
+      title: "Report and manage an Issue",
       description:
         "Capture a photograph of the road problem and submit it through SmartRoad.",
     },
