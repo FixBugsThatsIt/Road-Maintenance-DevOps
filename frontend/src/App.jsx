@@ -20,7 +20,7 @@ function App() {
 
   const roadProblems = [
     {
-      title: "Potholes",
+      title: "Pothole",
       description:
         "Damaged road surfaces and potholes that create unsafe driving conditions.",
       image:
