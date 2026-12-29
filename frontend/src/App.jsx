@@ -135,7 +135,7 @@ function App() {
     if (!user) {
       requireLoginThen(
         "dashboard",
-        "Please sign in to access your SmartRoad dashboard."
+        "Please sign in to access Your SmartRoad dashboard."
       );
       return;
     }
