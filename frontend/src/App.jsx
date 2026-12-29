@@ -238,7 +238,7 @@ function App() {
           setView("login");
         }}
         onRegistered={() => {
-          setAuthNotice("Account created successfully! Please sign in.");
+          setAuthNotice("The account created successfully! Please sign in.");
           setView("login");
         }}
         onBack={() => {
