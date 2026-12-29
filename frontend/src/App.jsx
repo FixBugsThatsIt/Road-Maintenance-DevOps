@@ -22,7 +22,7 @@ function App() {
     {
       title: "Pothole",
       description:
-        "Damaged road surfaces and potholes that create unsafe driving conditions.",
+        "Damaged roads surfaces and potholes that create unsafe driving conditions.",
       image:
         "https://images.unsplash.com/photo-1730674337922-0bf08006a66a?auto=format&fit=crop&w=800&q=85",
     },
