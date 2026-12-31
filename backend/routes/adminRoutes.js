@@ -17,7 +17,7 @@ router.get("/reports", async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            message: "Error fetching road reports",
+            message: "Error fetching road report",
             error: error.message
         });
     }
